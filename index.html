@@ -175,18 +175,17 @@
     // Return the word count for summing purposes
     return wordCount;
   }
-  // Function to calculate and display total word count from selected sections
-  function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
-    const ConclusionCount = displayWordCount("Conclusion_InText");
-    // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount + ConclusionCount;
-    // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-  }
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+function displayTotalWordCount() {
+  const IntroductionCount = displayWordCount("Introduction_InText");
+  const AnalysisCount = displayWordCount("Analysis_InText");
+  const ConclusionCount = displayWordCount("Conclusion_InText");
+
+  const totalWordCount = IntroductionCount + AnalysisCount + ConclusionCount;
+
+  document.getElementById("totalWordCount").innerText =
+    `Total word count: ${totalWordCount}
+    (Introduction: ${IntroductionCount} | Analysis: ${AnalysisCount} | Conclusion: ${ConclusionCount})`;
+}
+window.onload = displayTotalWordCount;
 </script>
 </html>
