@@ -68,7 +68,7 @@
       Nowadays, everybody has at least one social media account and social media has been deeply ingrained in human’s lives: including all ages. With internet users spending an average of 141 minutes per day on social platforms in 2025. While the usage is not limited within socializing anymore, over 5.4 billion people used social media worldwide in 2025, and platforms like YouTube count close to one billion registered users on their own. (Slotta, 2026) The article summarises the common types of cyber-attacks and how they closely link to social media. Useful and Practical practise to minimize the risk of harm in cyber-attacks – because there is no certain that cyber-attacks can be 100% prevented.       </div>
       <h3 id="Introduction">Introduction</h3>
       <div id="Introduction_InText">
-      As technologies and social media become widespread, the threat of cyber-attack has been overlooked. A cyberattack deliberately attempt to gain unauthorized access to a computer network or system. The goal is to destroy or expose data or applications. (Jonker and Krantz, no date) Cyber-attacks takes various forms, but safeguarding can help reduce risks.       
+      As computer technologies and social media continue to be omnipresent everywhere in our lives, the threat of cyber-attack has been under-recognized. Cyber-attacks are embedded everywhere behind the internet especially the social media. A cyberattack is a deliberate attempt to gain unauthorized access to a computer network, computer system or digital device. The goal is to steal, expose, alter, disable or destroy data, applications or other assets. (Jonker and Krantz, no date) Cyber-attacks comes in different form and types. Although it sounds scary, there are some ways to prevent the harm from cyber-attacks.       
       </div>
       <h3 id="Analysis and Discussion">Analysis and Discussion</h3>
       <div id="Analysis_InText">
@@ -175,17 +175,18 @@
     // Return the word count for summing purposes
     return wordCount;
   }
-function displayTotalWordCount() {
-  const IntroductionCount = displayWordCount("Introduction_InText");
-  const AnalysisCount = displayWordCount("Analysis_InText");
-  const ConclusionCount = displayWordCount("Conclusion_InText");
-
-  const totalWordCount = IntroductionCount + AnalysisCount + ConclusionCount;
-
-  document.getElementById("totalWordCount").innerText =
-    `Total word count: ${totalWordCount}
-    (Introduction: ${IntroductionCount} | Analysis: ${AnalysisCount} | Conclusion: ${ConclusionCount})`;
-}
-window.onload = displayTotalWordCount;
+  // Function to calculate and display total word count from selected sections
+  function displayTotalWordCount() {
+    // Calculate word count for each section and accumulate the total
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const AnalysisCount = displayWordCount("Analysis_InText");
+    const ConclusionCount = displayWordCount("Conclusion_InText");
+    // Calculate the sum of all selected sections
+    const totalWordCount = IntroductionCount + AnalysisCount + ConclusionCount;
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
 </script>
 </html>
