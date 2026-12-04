@@ -73,7 +73,7 @@
       <h3 id="Analysis and Discussion">Analysis and Discussion</h3>
       <div id="Analysis_InText">
       <h4 id="Types of Cyber-attacks">Types of Cyber-attacks</h4>
-      <div id="Types of Cyber-attacks_InText" style="position: relative; max-width: 900px;">
+      <div style="position: relative; max-width: 900px;">
         <div style="position: absolute; left: calc(100% + 25px); top: 0; width: 280px; z-index: 1; text-align: center;">
           <figure style="margin: 0;">
             <img src="./Figure1.webp"
@@ -84,6 +84,7 @@
             </figcaption>
           </figure>
         </div>
+        <div id="Cyberattacks_InText">
             Cyber-attacks exploit vulnerabilities to undermine user’s security.
             The first type of cyber-attack is Malware. Malware is designed to breach a computer system’s confidentiality, integrity or availability. (Sharp, 2017) Malware includes worms, Trojan horses and spyware.  Worms replicate itself without human intervention. (Palit, 2025) Torjan horses infiltrates a computer by posing as legitimate program. (Palit, 2025) Spyware is downloaded when users click unfamiliar links leading to dangerous website. (Palit, 2025)
             Malware is commonly spread through social media. Cybercriminals spread malware by embedding malicious links to social media posts and advertisements potentially installing ransomware, spyware or keyloggers on devices. (no author, 2025)
@@ -180,10 +181,12 @@
   function displayTotalWordCount() {
     // Calculate word count for each section and accumulate the total
     const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
+    const CyberattacksCount = displayWordCount("Cyberattacks_InText");
+    const SafeguardingCount = displayWordCount("Safeguarding_InText");
     const ConclusionCount = displayWordCount("Conclusion_InText");
+    
     // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount + ConclusionCount;
+    const totalWordCount = IntroductionCount + CyberattacksCount + SafeguardingCount+ ConclusionCount;
     // Display the total word count
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
