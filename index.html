@@ -175,35 +175,50 @@
   <!-- ////////////////////////////// Word count function ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
 <!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- ////////////////////////////// Word count function ////////////////////////////// -->
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- Placeholder for total word count -->
+<p id="totalWordCount">Total word count: calculating...</p>
 <hr>
 <script>
-  // Function to calculate and display word count for a specified section
-  function displayWordCount(sectionId, outputId) {
-    // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
-    // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
-    // Count the words
-    const wordCount = wordArray.length;
-    // Return the word count for summing purposes
-    return wordCount;
+  // Function to calculate word count for a specified section
+  function displayWordCount(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (!section) {
+      return 0;
+    }
+
+    const text = section.textContent.trim();
+    if (text === "") {
+      return 0;
+    }
+
+    const wordArray = text.split(/\s+/);
+    return wordArray.length;
   }
+
   // Function to calculate and display total word count from selected sections
   function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction_InText");
-    const CyberattacksCount = displayWordCount("Cyberattacks_InText");
-    const SafeguardingCount = displayWordCount("Safeguarding_InText");
-    const ConclusionCount = displayWordCount("Conclusion_InText");
-    
-    // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + CyberattacksCount + SafeguardingCount+ ConclusionCount;
-    // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    const introductionCount = displayWordCount("Introduction_InText");
+    const cyberattacksCount = displayWordCount("Cyberattacks_InText");
+    const safeguardingCount = displayWordCount("Safeguarding_InText");
+    const conclusionCount = displayWordCount("Conclusion_InText");
+
+    const totalWordCount =
+      introductionCount +
+      cyberattacksCount +
+      safeguardingCount +
+      conclusionCount;
+
+    const output = document.getElementById("totalWordCount");
+    if (output) {
+      output.innerText = `Total word count: ${totalWordCount}`;
+    }
   }
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
+
+  // Run when the page finishes loading without overwriting other load handlers
+  window.addEventListener("load", displayTotalWordCount);
 </script>
 </html>
 
